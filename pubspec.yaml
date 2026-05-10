@@ -1,0 +1,31 @@
+name: aerator_ui
+description: Smart Synergies – IoT Aerator Monitoring & Control System
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  provider: ^6.1.2
+  cupertino_icons: ^1.0.8
+  lottie: ^3.3.3
+  animations: ^2.2.0
+  flutter_local_notifications: ^17.2.3
+  permission_handler: ^11.3.1
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/alarm.mp3

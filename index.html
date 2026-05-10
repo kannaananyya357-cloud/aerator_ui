@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Synergies – Aerator Monitor</title>
+  <meta name="description" content="Smart Synergies IoT-based aerator monitoring and control system dashboard" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Phone Shell -->
+    <div class="phone-shell">
+      <div class="phone-notch">
+        <div class="notch-cam"></div>
+      </div>
+
+      <!-- Screen Content -->
+      <div class="screen">
+        <!-- Header -->
+        <header class="app-header">
+          <div class="header-left">
+            <div class="brand-logo">
+              <div class="logo-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="url(#logoGrad)"/>
+                  <path d="M8 12l2.5 2.5L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00D4FF"/>
+                      <stop offset="100%" stop-color="#0066FF"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div>
+                <div class="brand-name">Smart Synergies</div>
+                <div class="brand-sub">IoT Control System</div>
+              </div>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="live-badge">
+              <div class="live-dot"></div>
+              <span>LIVE</span>
+            </div>
+            <div class="notif-btn" id="notifBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="notif-badge">3</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Tab Screens -->
+        <div class="screens-wrapper">
+          <!-- ====== DASHBOARD SCREEN ====== -->
+          <div class="tab-screen active" id="screen-dashboard">
+            <div class="scroll-area">
+
+              <!-- Greeting -->
+              <div class="greeting-section">
+                <div class="greeting-text">Good Afternoon, <span class="user-name">Kanna</span> 👋</div>
+                <div class="greeting-sub">System running normally</div>
+              </div>
+
+              <!-- Devices Assigned Card -->
+              <div class="glass-card devices-assigned-card shimmer-ready" id="devicesCard">
+                <div class="card-bg-orb orb-cyan"></div>
+                <div class="card-content">
+                  <div class="card-icon-wrap icon-blue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="card-info">
+                    <div class="card-label">Devices Assigned</div>
+                    <div class="card-value" id="devicesCount">0</div>
+                    <div class="card-sub">Total Connected Devices</div>
+                  </div>
+                  <div class="card-trend">
+                    <div class="trend-up">↑ 2 new</div>
+                    <div class="trend-period">this week</div>
+                  </div>
+                </div>
+                <div class="card-pulse-ring"></div>
+              </div>
+
+              <!-- Status Row -->
+              <div class="status-row">
+                <!-- Working Aerators -->
+                <div class="glass-card status-card working-card shimmer-ready">
+                  <div class="status-icon-wrap green-wrap">
+                    <div class="status-pulse-green"></div>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="status-count green-count" id="workingCount">0</div>
+                  <div class="status-label">Working</div>
+                  <div class="status-sub">Aerators Running</div>
+                  <div class="status-bar-wrap">
+                    <div class="status-bar green-bar" id="workingBar"></div>
+                  </div>
+                </div>
+
+                <!-- Need Fix -->
+                <div class="glass-card status-card fault-card shimmer-ready">
+                  <div class="status-icon-wrap red-wrap">
+                    <div class="status-pulse-red"></div>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                      <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="status-count red-count" id="faultCount">0</div>
+                  <div class="status-label">Need Fix</div>
+                  <div class="status-sub">Faulty Aerators</div>
+                  <div class="status-bar-wrap">
+                    <div class="status-bar red-bar" id="faultBar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3-Phase Current Monitoring -->
+              <div class="glass-card phase-card shimmer-ready">
+                <div class="phase-header">
+                  <div class="phase-title-wrap">
+                    <div class="phase-title">3-Phase Current Monitoring</div>
+                    <div class="phase-sub">Real-time Amps · Updated just now</div>
+                  </div>
+                  <div class="phase-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
+                    </svg>
+                    LIVE
+                  </div>
+                </div>
+
+                <!-- R Phase -->
+                <div class="phase-row">
+                  <div class="phase-label-wrap">
+                    <div class="phase-dot red-dot"></div>
+                    <div class="phase-name">R Phase</div>
+                  </div>
+                  <div class="phase-bar-track">
+                    <div class="phase-bar-fill red-fill" id="rPhaseBar" style="width:0%"></div>
+                    <div class="phase-sparkline" id="rSparkline"></div>
+                  </div>
+                  <div class="phase-value red-val" id="rPhaseVal">0A</div>
+                </div>
+
+                <!-- Y Phase -->
+                <div class="phase-row">
+                  <div class="phase-label-wrap">
+                    <div class="phase-dot yellow-dot"></div>
+                    <div class="phase-name">Y Phase</div>
+                  </div>
+                  <div class="phase-bar-track">
+                    <div class="phase-bar-fill yellow-fill" id="yPhaseBar" style="width:0%"></div>
+                    <div class="phase-sparkline" id="ySparkline"></div>
+                  </div>
+                  <div class="phase-value yellow-val" id="yPhaseVal">0A</div>
+                </div>
+
+                <!-- B Phase -->
+                <div class="phase-row">
+                  <div class="phase-label-wrap">
+                    <div class="phase-dot blue-dot"></div>
+                    <div class="phase-name">B Phase</div>
+                  </div>
+                  <div class="phase-bar-track">
+                    <div class="phase-bar-fill blue-fill" id="bPhaseBar" style="width:0%"></div>
+                    <div class="phase-sparkline" id="bSparkline"></div>
+                  </div>
+                  <div class="phase-value blue-val" id="bPhaseVal">0A</div>
+                </div>
+
+                <!-- Waveform Canvas -->
+                <canvas id="waveformCanvas" class="waveform-canvas" width="320" height="60"></canvas>
+              </div>
+
+              <!-- System Health -->
+              <div class="glass-card health-card">
+                <div class="health-header">
+                  <div class="health-title">System Health</div>
+                  <div class="health-score" id="healthScore">--</div>
+                </div>
+                <div class="health-metrics">
+                  <div class="metric-item">
+                    <div class="metric-label">Uptime</div>
+                    <div class="metric-val cyan">99.2%</div>
+                  </div>
+                  <div class="metric-item">
+                    <div class="metric-label">Avg Load</div>
+                    <div class="metric-val green">12.4A</div>
+                  </div>
+                  <div class="metric-item">
+                    <div class="metric-label">Alerts</div>
+                    <div class="metric-val red">3</div>
+                  </div>
+                  <div class="metric-item">
+                    <div class="metric-label">Temp</div>
+                    <div class="metric-val yellow">38°C</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bottom-spacer"></div>
+            </div>
+          </div>
+
+          <!-- ====== CONTROL SCREEN ====== -->
+          <div class="tab-screen" id="screen-control">
+            <div class="scroll-area">
+              <div class="section-header">
+                <div class="section-title">Aerator Control</div>
+                <div class="section-sub">12 Devices · 8 Online</div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="quick-actions">
+                <button class="qa-btn qa-all-on" id="allOnBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18.36 6.64a9 9 0 1 1-12.73 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="2" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  All ON
+                </button>
+                <button class="qa-btn qa-all-off" id="allOffBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18.36 6.64a9 9 0 1 1-12.73 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="2" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  All OFF
+                </button>
+                <button class="qa-btn qa-refresh" id="refreshBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="23 4 23 10 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Refresh
+                </button>
+              </div>
+
+              <!-- Device Grid -->
+              <div class="device-grid" id="deviceGrid">
+                <!-- Devices injected by JS -->
+              </div>
+
+              <div class="bottom-spacer"></div>
+            </div>
+          </div>
+
+          <!-- ====== PROFILE SCREEN ====== -->
+          <div class="tab-screen" id="screen-profile">
+            <div class="scroll-area">
+
+              <!-- Profile Card -->
+              <div class="glass-card profile-hero-card">
+                <div class="card-bg-orb orb-blue"></div>
+                <div class="profile-avatar-wrap">
+                  <div class="profile-avatar" id="profileAvatar">K</div>
+                  <div class="avatar-online-ring"></div>
+                </div>
+                <div class="profile-info">
+                  <div class="profile-name">Kanna Reddy</div>
+                  <div class="profile-role">Field Engineer · Zone A</div>
+                  <div class="profile-email">kanna@smartsynergies.io</div>
+                </div>
+                <div class="profile-stats">
+                  <div class="pstat-item">
+                    <div class="pstat-val">12</div>
+                    <div class="pstat-label">Devices</div>
+                  </div>
+                  <div class="pstat-divider"></div>
+                  <div class="pstat-item">
+                    <div class="pstat-val">8</div>
+                    <div class="pstat-label">Active</div>
+                  </div>
+                  <div class="pstat-divider"></div>
+                  <div class="pstat-item">
+                    <div class="pstat-val">99%</div>
+                    <div class="pstat-label">Uptime</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Assigned Devices -->
+              <div class="section-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Assigned Devices
+              </div>
+              <div class="assigned-list" id="assignedList">
+                <!-- JS Injected -->
+              </div>
+
+              <!-- Alerts & Notifications -->
+              <div class="section-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Alerts & Notifications
+              </div>
+              <div class="alerts-section glass-card">
+                <div class="alert-row" id="alertPowerRow">
+                  <div class="alert-icon-wrap red-wrap-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/></svg>
+                  </div>
+                  <div class="alert-info">
+                    <div class="alert-name">Power Failure Alert</div>
+                    <div class="alert-desc">Instant notification on power cut</div>
+                  </div>
+                  <label class="toggle-switch" id="powerAlertToggle">
+                    <input type="checkbox" checked onchange="handleAlertToggle('power', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="alert-divider"></div>
+                <div class="alert-row" id="alertFaultRow">
+                  <div class="alert-icon-wrap orange-wrap-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="alert-info">
+                    <div class="alert-name">Device Fault Alert</div>
+                    <div class="alert-desc">Alert when device malfunction detected</div>
+                  </div>
+                  <label class="toggle-switch" id="faultAlertToggle">
+                    <input type="checkbox" checked onchange="handleAlertToggle('fault', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="alert-divider"></div>
+                <div class="alert-row" id="alertOvercurrentRow">
+                  <div class="alert-icon-wrap cyan-wrap-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="alert-info">
+                    <div class="alert-name">Overcurrent Alert</div>
+                    <div class="alert-desc">Alert when current exceeds threshold</div>
+                  </div>
+                  <label class="toggle-switch" id="overcurrentAlertToggle">
+                    <input type="checkbox" onchange="handleAlertToggle('overcurrent', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Settings -->
+              <div class="section-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.8"/></svg>
+                Settings
+              </div>
+              <div class="settings-list glass-card">
+                <div class="setting-row">
+                  <span>Dark Mode</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="alert-divider"></div>
+                <div class="setting-row">
+                  <span>Auto Refresh</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="alert-divider"></div>
+                <div class="setting-row">
+                  <span>Sound Alerts</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <button class="logout-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Sign Out
+              </button>
+
+              <div class="bottom-spacer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottomNav">
+          <div class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+            <div class="nav-icon-wrap">
+              <div class="nav-glow"></div>
+              <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <span class="nav-label">Dashboard</span>
+          </div>
+          <div class="nav-item" data-tab="control" onclick="switchTab('control')">
+            <div class="nav-icon-wrap">
+              <div class="nav-glow"></div>
+              <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="12" y1="2" x2="12" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="nav-label">Control</span>
+          </div>
+          <div class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+            <div class="nav-icon-wrap">
+              <div class="nav-glow"></div>
+              <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <span class="nav-label">Profile</span>
+          </div>
+        </nav>
+
+      </div><!-- /screen -->
+    </div><!-- /phone-shell -->
+  </div><!-- /app -->
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
